@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Model Lecture I</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #ffffff;
+      --border: #e5e7eb;
+      --max-width: 720px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      margin-bottom: 48px;
+    }
+    .site-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .site-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .site-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+    }
+    .site-nav a:hover { color: var(--primary); }
+
+    /* Article header */
+    .post-header { margin-bottom: 32px; }
+    .post-title {
+      font-size: 2rem;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .post-meta {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-bottom: 12px;
+    }
+    .post-meta .sep { margin: 0 6px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-list .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--primary);
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 999px;
+      padding: 2px 10px;
+      text-decoration: none;
+    }
+    .tag-list .tag:hover { background: #dbeafe; }
+
+    /* Table of contents */
+    .toc {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 32px 0;
+      font-size: 0.9rem;
+      background: #f9fafb;
+    }
+    .toc-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .toc ol { margin: 0 0 0 20px; }
+    .toc li { margin: 4px 0; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--primary); text-decoration: underline; }
+
+    /* Article body */
+    .post-content h2 {
+      margin: 40px 0 16px;
+      font-size: 1.5rem;
+      line-height: 1.4;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .post-content h3 {
+      margin: 28px 0 12px;
+      font-size: 1.2rem;
+    }
+    .post-content p { margin-bottom: 16px; }
+    .post-content ul, .post-content ol { margin: 16px 0 16px 24px; }
+    .post-content li { margin: 6px 0; }
+    .post-content a { color: var(--primary); }
+    .post-content strong { font-weight: 600; }
+
+    .post-content code {
+      background: #f3f4f6;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .post-content pre {
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    .post-content pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    .post-content blockquote {
+      border-left: 4px solid var(--primary);
+      padding: 4px 0 4px 16px;
+      color: var(--muted);
+      margin: 20px 0;
+    }
+    .post-content blockquote p { margin-bottom: 0; }
+
+    .post-content hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+
+    /* Post footer / navigation */
+    .post-footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+    .post-footer a {
+      color: var(--muted);
+      text-decoration: none;
+      max-width: 48%;
+    }
+    .post-footer a:hover { color: var(--primary); }
+    .post-footer .label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .post-footer .next { text-align: right; margin-left: auto; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      margin-top: 64px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="site-title">My Blog</a>
+      <nav class="site-nav">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/archive/">Archive</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <article>
+
+      <!-- Article header -->
+      <header class="post-header">
+        <h1 class="post-title">Building a Jekyll Theme</h1>
+        <div class="post-meta">
+          <time datetime="2026-12-08">December 8, 2026</time>
+          <span class="sep">·</span>
+          <span>6 min read</span>
+        </div>
+        <div class="tag-list">
+          <a href="/tags/jekyll/" class="tag">jekyll</a>
+          <a href="/tags/theme/" class="tag">theme</a>
+          <a href="/tags/github-pages/" class="tag">github-pages</a>
+        </div>
+      </header>
+
+      <!-- Table of contents -->
+      <nav class="toc">
+        <div class="toc-title">Contents</div>
+        <ol>
+          <li><a href="#why-a-custom-theme">Why build a custom theme</a></li>
+          <li><a href="#scaffolding">Scaffolding the theme</a></li>
+          <li><a href="#layouts">Writing the core layouts</a></li>
+          <li><a href="#styles">Styles and assets</a></li>
+          <li><a href="#local-preview">Previewing locally</a></li>
+          <li><a href="#deploy">Deploying to GitHub Pages</a></li>
+          <li><a href="#takeaways">Key takeaways</a></li>
+        </ol>
+      </nav>
+
+      <!-- Article body -->
+      <div class="post-content">
+
+        <p>
+          When I first started this blog, I used one of GitHub Pages' built-in themes.
+          It worked fine, but every customization meant fighting the theme's defaults.
+          This post walks through how I built a small Jekyll theme from scratch — the
+          same one you're looking at right now.
+        </p>
+
+        <h2 id="why-a-custom-theme">Why build a custom theme</h2>
+        <p>
+          Official themes are a great starting point, but they come with opinions:
+          typography, spacing, navigation structure. If you only need to change a few
+          colors, overriding CSS is enough. If you want to control the whole layout —
+          post lists, article headers, footers — building a theme gives you full ownership.
+        </p>
+        <p>Three things motivated me:</p>
+        <ul>
+          <li><strong>Predictable markup</strong> — I know exactly which classes exist and where.</li>
+          <li><strong>Small footprint</strong> — no unused components shipped to visitors.</li>
+          <li><strong>Reusability</strong> — the same theme can back multiple sites via <code>remote_theme</code>.</li>
+        </ul>
+
+        <h2 id="scaffolding">Scaffolding the theme</h2>
+        <p>
+          Jekyll ships a generator for exactly this purpose. Run it once and you get the
+          standard theme directory structure:
+        </p>
+        <pre><code>jekyll new-theme my-blog-theme
+cd my-blog-theme</code></pre>
+        <p>The important directories are:</p>
+        <ul>
+          <li><code>_layouts/</code> — page templates such as <code>default.html</code> and <code>post.html</code></li>
+          <li><code>_includes/</code> — reusable partials like headers and footers</li>
+          <li><code>_sass/</code> — style partials compiled into CSS</li>
+          <li><code>assets/</code> — static files, including the main stylesheet entry</li>
+        </ul>
+
+        <h2 id="layouts">Writing the core layouts</h2>
+        <p>
+          A blog theme needs at minimum three layouts. The base layout wraps everything
+          else and exposes a single <code>{{ content }}</code> placeholder:
+        </p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;{{ page.title }} — {{ site.title }}&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  {% include header.html %}
+  &lt;main&gt;{{ content }}&lt;/main&gt;
+  {% include footer.html %}
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <p>
+          The article layout inherits from it and renders the post itself. Notice that
+          the date is formatted with a Liquid filter rather than hardcoded:
+        </p>
+        <pre><code>---
+layout: default
+---
+&lt;article&gt;
+  &lt;h1&gt;{{ page.title }}&lt;/h1&gt;
+  &lt;time&gt;{{ page.date | date: "%B %d, %Y" }}&lt;/time&gt;
+  {{ content }}
+&lt;/article&gt;</code></pre>
+        <p>
+          The home layout loops over <code>site.posts</code>. Keep the loop tight — a
+          condensed list reads better than a wall of excerpts:
+        </p>
+        <pre><code>{% for post in site.posts %}
+  &lt;li&gt;
+    &lt;time&gt;{{ post.date | date: "%Y-%m-%d" }}&lt;/time&gt;
+    &lt;a href="{{ post.url }}"&gt;{{ post.title }}&lt;/a&gt;
+  &lt;/li&gt;
+{% endfor %}</code></pre>
+
+        <h3>One gotcha: layout names</h3>
+        <p>
+          Different themes ship different layout names. If a page declares
+          <code>layout: home</code> but your theme has no <code>home.html</code>, the page
+          silently renders without a wrapper. When in doubt, fall back to
+          <code>layout: default</code> and verify with <code>jekyll serve</code>.
+        </p>
+
+        <h2 id="styles">Styles and assets</h2>
+        <p>
+          Jekyll compiles Sass automatically. The entry file lives in
+          <code>assets/main.scss</code> and imports your partials:
+        </p>
+        <pre><code>---
+---
+@import "my-blog-theme";</code></pre>
+        <p>
+          Then keep design tokens in one place so a palette change is a one-line edit:
+        </p>
+        <pre><code>:root {
+  --primary: #2563eb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --max-width: 720px;
+}</code></pre>
+
+        <h2 id="local-preview">Previewing locally</h2>
+        <p>
+          Don't preview inside the theme repository itself. Instead, create a throwaway
+          site and point it at your theme:
+        </p>
+        <pre><code>bundle exec jekyll serve --livereload</code></pre>
+        <p>
+          <code>--livereload</code> refreshes the browser on every save, which makes
+          iterating on layouts noticeably faster.
+        </p>
+
+        <h2 id="deploy">Deploying to GitHub Pages</h2>
+        <p>
+          Once the theme repository is pushed, reference it from your blog's
+          <code>_config.yml</code>:
+        </p>
+        <pre><code>remote_theme: your-username/my-blog-theme</code></pre>
+        <p>
+          GitHub Pages pulls the theme during its build. Remember that updates can take
+          up to ten minutes to appear, and that Pages only hosts static output.
+        </p>
+
+        <blockquote>
+          <p>A theme is just a set of conventions. Once the conventions are yours, every post becomes easier to write.</p>
+        </blockquote>
+
+        <h2 id="takeaways">Key takeaways</h2>
+        <ol>
+          <li>Scaffold with <code>jekyll new-theme</code> instead of hand-building directories.</li>
+          <li>Three layouts — <code>default</code>, <code>post</code>, <code>home</code> — cover most blogs.</li>
+          <li>Keep design tokens in CSS variables for cheap restyling.</li>
+          <li>Preview in a separate site, deploy via <code>remote_theme</code>.</li>
+        </ol>
+
+      </div>
+
+      <!-- Post footer navigation -->
+      <footer class="post-footer">
+        <a href="/posts/github-pages/" class="prev">
+          <span class="label">Previous</span>
+          GitHub Pages Notes
+        </a>
+        <a href="/posts/hello-world/" class="next">
+          <span class="label">Next</span>
+          Hello World
+        </a>
+      </footer>
+
+    </article>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2026 wiki
+    </div>
+  </footer>
+
+</body>
+</html>
